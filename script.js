@@ -1,4 +1,6 @@
 const input = document.getElementById("taskInput");
+const prioritySelect = document.getElementById("prioritySelect");
+const dueDateInput = document.getElementById("dueDateInput");
 const addBtn = document.getElementById("addBtn");
 const list = document.getElementById("taskList");
 const counter = document.getElementById("counter");
@@ -7,6 +9,7 @@ const filterBtns = document.querySelectorAll(".filterBtn");
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
+let draggedIndex = null;
 
 function save() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -26,6 +29,35 @@ function render() {
 
     const li = document.createElement("li");
     if (task.done) li.classList.add("done");
+    li.classList.add(`priority-${task.priority}`);
+    li.draggable = true;
+
+    li.addEventListener("dragstart", () => {
+      draggedIndex = index;
+      li.classList.add("dragging");
+    });
+
+    li.addEventListener("dragend", () => {
+      li.classList.remove("dragging");
+    });
+
+    li.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+
+    li.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (draggedIndex === null || draggedIndex === index) return;
+      const [moved] = tasks.splice(draggedIndex, 1);
+      tasks.splice(index, 0, moved);
+      draggedIndex = null;
+      save();
+      render();
+    });
+
+    const handle = document.createElement("span");
+    handle.className = "dragHandle";
+    handle.textContent = "☰";
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -38,6 +70,16 @@ function render() {
 
     const span = document.createElement("span");
     span.textContent = task.text;
+
+    if (task.dueDate) {
+      const dateTag = document.createElement("span");
+      dateTag.className = "dueDate";
+      dateTag.textContent = task.dueDate;
+      if (!task.done && task.dueDate < new Date().toISOString().slice(0, 10)) {
+        dateTag.classList.add("overdue");
+      }
+      span.appendChild(dateTag);
+    }
 
     const editBtn = document.createElement("button");
     editBtn.textContent = "Modifier";
@@ -73,6 +115,7 @@ function render() {
       render();
     });
 
+    li.appendChild(handle);
     li.appendChild(checkbox);
     li.appendChild(span);
     li.appendChild(editBtn);
@@ -88,11 +131,17 @@ function addTask() {
   const text = input.value.trim();
   if (text === "") return;
 
-  tasks.push({ text, done: false });
+  tasks.push({
+    text,
+    done: false,
+    priority: prioritySelect.value,
+    dueDate: dueDateInput.value || null,
+  });
   save();
   render();
 
   input.value = "";
+  dueDateInput.value = "";
   input.focus();
 }
 
