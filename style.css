@@ -1,0 +1,70 @@
+body {
+  font-family: sans-serif;
+  max-width: 600px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.filterBtn.active {
+  background: #333;
+  color: white;
+}
+
+#taskList {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+#taskList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+#taskList li.done span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+#taskList li span {
+  flex: 1;
+}
+
+.editInput {
+  flex: 1;
+  font-size: 16px;
+  padding: 4px;
+}
+
+#taskList li button {
+  padding: 4px 10px;
+  font-size: 14px;
+}
