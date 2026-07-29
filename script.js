@@ -1,14 +1,21 @@
 const input = document.getElementById("taskInput");
 const prioritySelect = document.getElementById("prioritySelect");
 const dueDateInput = document.getElementById("dueDateInput");
+const categorySelect = document.getElementById("categorySelect");
+const categoryFilter = document.getElementById("categoryFilter");
+const searchInput = document.getElementById("searchInput");
 const addBtn = document.getElementById("addBtn");
 const list = document.getElementById("taskList");
 const counter = document.getElementById("counter");
 const clearBtn = document.getElementById("clearBtn");
 const filterBtns = document.querySelectorAll(".filterBtn");
 
+const categoryLabels = { travail: "Travail", perso: "Perso", courses: "Courses" };
+
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
+let currentCategory = "all";
+let searchTerm = "";
 let draggedIndex = null;
 
 function save() {
@@ -16,6 +23,8 @@ function save() {
 }
 
 function matchesFilter(task) {
+  if (currentCategory !== "all" && task.category !== currentCategory) return false;
+  if (searchTerm && !task.text.toLowerCase().includes(searchTerm)) return false;
   if (currentFilter === "active") return !task.done;
   if (currentFilter === "done") return task.done;
   return true;
@@ -81,6 +90,13 @@ function render() {
       span.appendChild(dateTag);
     }
 
+    if (task.category) {
+      const categoryTag = document.createElement("span");
+      categoryTag.className = "categoryTag";
+      categoryTag.textContent = categoryLabels[task.category] || task.category;
+      span.appendChild(categoryTag);
+    }
+
     const editBtn = document.createElement("button");
     editBtn.textContent = "Modifier";
     editBtn.addEventListener("click", () => {
@@ -136,6 +152,7 @@ function addTask() {
     done: false,
     priority: prioritySelect.value,
     dueDate: dueDateInput.value || null,
+    category: categorySelect.value,
   });
   save();
   render();
@@ -165,6 +182,16 @@ filterBtns.forEach((btn) => {
     btn.classList.add("active");
     render();
   });
+});
+
+categoryFilter.addEventListener("change", () => {
+  currentCategory = categoryFilter.value;
+  render();
+});
+
+searchInput.addEventListener("input", () => {
+  searchTerm = searchInput.value.trim().toLowerCase();
+  render();
 });
 
 document.querySelector('.filterBtn[data-filter="all"]').classList.add("active");

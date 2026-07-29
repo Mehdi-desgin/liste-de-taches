@@ -98,6 +98,16 @@
       color: #666;
     }
 
+    .categoryTag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 10px;
+      background: #eee;
+      color: #555;
+    }
+
     .dueDate.overdue {
       color: #e63946;
       font-weight: bold;
@@ -126,6 +136,11 @@
       <option value="low">Basse</option>
     </select>
     <input type="date" id="dueDateInput">
+    <select id="categorySelect">
+      <option value="travail">Travail</option>
+      <option value="perso" selected>Perso</option>
+      <option value="courses">Courses</option>
+    </select>
     <button id="addBtn">Ajouter</button>
   </div>
 
@@ -133,6 +148,16 @@
     <button class="filterBtn" data-filter="all">Toutes</button>
     <button class="filterBtn" data-filter="active">Actives</button>
     <button class="filterBtn" data-filter="done">Terminées</button>
+  </div>
+
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Rechercher...">
+    <select id="categoryFilter">
+      <option value="all">Toutes catégories</option>
+      <option value="travail">Travail</option>
+      <option value="perso">Perso</option>
+      <option value="courses">Courses</option>
+    </select>
   </div>
 
   <ul id="taskList"></ul>
