@@ -5,17 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ma liste de tâches</title>
   <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --border: #dddddd;
+      --input-bg: #ffffff;
+      --button-bg: #f0f0f0;
+      --tag-bg: #eeeeee;
+      --tag-text: #555555;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1e1e1e;
+      --text: #f0f0f0;
+      --border: #444444;
+      --input-bg: #2c2c2c;
+      --button-bg: #3a3a3a;
+      --tag-bg: #3a3a3a;
+      --tag-text: #cccccc;
+    }
+
     body {
       font-family: sans-serif;
       max-width: 600px;
       margin: 60px auto;
       text-align: center;
+      background: var(--bg);
+      color: var(--text);
     }
 
     button {
       padding: 10px 20px;
       font-size: 16px;
       cursor: pointer;
+      background: var(--button-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    input, select {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .input-row {
@@ -50,11 +81,56 @@
 
     #taskList li {
       display: flex;
+      flex-direction: column;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      border-left: 5px solid transparent;
+    }
+
+    .taskRow {
+      display: flex;
       align-items: center;
       gap: 2px;
-      padding: 10px;
-      border-bottom: 1px solid #ddd;
-      border-left: 5px solid transparent;
+    }
+
+    .subtasks {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0 24px;
+    }
+
+    .subtaskRow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: 14px;
+    }
+
+    .subtaskRow span {
+      flex: 1;
+    }
+
+    .subtaskRow.done span {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .subtaskRow button {
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .addSubtaskRow {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 0 24px;
+    }
+
+    .addSubtaskRow input {
+      flex: 1;
+      padding: 4px;
+      font-size: 13px;
     }
 
     #taskList li.priority-high {
@@ -104,8 +180,8 @@
       padding: 2px 8px;
       font-size: 11px;
       border-radius: 10px;
-      background: #eee;
-      color: #555;
+      background: var(--tag-bg);
+      color: var(--tag-text);
     }
 
     .dueDate.overdue {
@@ -123,10 +199,32 @@
       padding: 4px 10px;
       font-size: 14px;
     }
+
+    #stats {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    #stats h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+    }
+
+    .statLine {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
   </style>
 </head>
 <body>
   <h1>Ma liste de tâches</h1>
+
+  <button id="themeToggle">🌙 Mode sombre</button>
 
   <div class="input-row">
     <input type="text" id="taskInput" placeholder="Nouvelle tâche...">
@@ -165,6 +263,11 @@
   <p id="counter"></p>
 
   <button id="clearBtn">Tout effacer</button>
+  <button id="exportBtn">Exporter</button>
+  <button id="importBtn">Importer</button>
+  <input type="file" id="importFile" accept="application/json" style="display: none;">
+
+  <div id="stats"></div>
 
   <script src="script.js"></script>
 </body>
